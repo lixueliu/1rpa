@@ -10,6 +10,8 @@ const {unzipSync, strFromU8} = require("../extension/fflate.min.js");
 
 const base = "http://127.0.0.1:18762";
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "1rpa-test-"));
+const {version} = require("../extension/manifest.json");
+const release = `releases/1RPA-v${version}.zip`;
 const csv = "归档清单.csv";
 
 async function download(page, selector) {
@@ -31,8 +33,17 @@ async function archive(page, expected, selector = "#pack") {
   return {rows, files};
 }
 
+async function checkFooter(page) {
+  const company = page.locator(".footer-company");
+  assert.equal((await company.textContent()).trim(), "知启未来科技旗下产品");
+  assert.equal(await company.getAttribute("href"), "https://www.zqwl.com.cn/");
+  assert(await company.locator("img").evaluate(img => img.naturalWidth > 0));
+  assert(await page.locator(".footer-scene").isVisible());
+}
+
 async function test() {
-  execFileSync("unzip", ["-q", "1RPA.zip", "-d", dir]);
+  assert.deepEqual(fs.readFileSync("1RPA.zip"), fs.readFileSync(release));
+  execFileSync("unzip", ["-q", release, "-d", dir]);
   for (const name of fs.readdirSync(dir)) {
     assert.deepEqual(fs.readFileSync(path.join(dir, name)), fs.readFileSync(path.join("extension", name)));
   }
@@ -47,6 +58,10 @@ async function test() {
     const page = await ctx.newPage();
     const worker = ctx.serviceWorkers()[0] || await ctx.waitForEvent("serviceworker");
     await page.goto(base);
+    const links = await page.locator('a[download][href$=".zip"]').evaluateAll(nodes => nodes.map(a => a.getAttribute("href")));
+    assert.deepEqual(links, [release, release]);
+    assert.deepEqual(await download(page, 'a.primary[download]'), fs.readFileSync(release));
+    await checkFooter(page);
     const styledPicker = await page.evaluate(() => CSS.supports("appearance", "base-select"));
     if (styledPicker) {
       await page.focus("#first");
@@ -110,6 +125,9 @@ async function test() {
     const created = ctx.waitForEvent("page");
     await protocol.send("Extensions.triggerAction", {id: new URL(worker.url()).hostname, targetId});
     const ext = await created;
+    await ext.waitForLoadState("load");
+    await checkFooter(ext);
+    assert.equal(await ext.locator(".footer-company").getAttribute("target"), "_blank");
     const first = await archive(ext, 6);
     assert(first.rows[5].includes("没有识别到附件直链"));
     assert.deepEqual(Object.keys(first.files), Object.keys(demo.files));

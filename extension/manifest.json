@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "1RPA · 网页附件归档",
   "description": "按当前网页表格中的字段命名附件，分文件夹打包，并生成含缺件记录的 CSV 清单。",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minimum_chrome_version": "102",
   "icons": { "128": "icon.png" },
   "permissions": ["activeTab", "scripting"],

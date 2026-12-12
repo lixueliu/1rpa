@@ -24,7 +24,7 @@
       <a href="#plans">服务与价格</a>
       <a href="#limits">常见问题</a>
     </nav>
-    <a class="primary" href="1RPA.zip" download><i data-icon="chrome"></i>下载 Chrome 扩展</a>
+    <a class="primary" href="releases/1RPA-v0.1.1.zip" download><i data-icon="chrome"></i>下载 Chrome 扩展</a>
     <button id="toggle" aria-label="导航菜单" aria-controls="menu" aria-expanded="false" data-icon="menu"></button>
   </div>
 </header>
@@ -45,7 +45,7 @@
   <div class="guide">
     <section class="wrap detail" id="install">
       <div><h2>安装到 Chrome</h2><p>适用于桌面版 Chrome，当前提供本地试用版。</p>
-        <a class="secondary" href="1RPA.zip" download><i data-icon="download"></i>下载 1RPA.zip</a>
+        <a class="secondary" href="releases/1RPA-v0.1.1.zip" download><i data-icon="download"></i>下载 1RPA v0.1.1</a>
       </div>
       <ol>
         <li><h3>解压扩展包</h3><p>将下载的 ZIP 解压到固定目录，保留含有 manifest.json 的文件夹。</p></li>
@@ -73,9 +73,26 @@
         <details><summary>附件和清单存在哪里？<i data-icon="down"></i></summary><p>浏览器从原站下载选中的文件，在本机打包。1RPA 不接收附件或表格内容。清单会包含所选记录与异常行的表格字段，分享前请检查。</p></details>
       </div>
     </section>
-    <footer class="wrap"><a class="brand" href="#top"><img src="extension/mark.svg" alt="">1RPA</a>
-      <a href="https://www.zqwl.com.cn/">知启未来科技</a>
-      <a href="#top">返回顶部<i data-icon="up"></i></a></footer>
+    <footer class="wrap site-footer">
+      <div class="footer-about">
+        <a class="footer-brand" href="#top">
+          <img src="extension/mark.svg" width="32" height="32" alt="">
+          <strong>1RPA</strong>
+          <span>1rpa.com</span>
+        </a>
+        <a class="footer-company" href="https://www.zqwl.com.cn/">
+          <img src="extension/zhiqi.svg" width="20" height="20" alt="">
+          <span><b>知启未来科技</b><span>旗下产品</span></span>
+          <i data-icon="external"></i>
+        </a>
+      </div>
+      <svg xmlns="http://www.w3.org/2000/svg" class="footer-scene" width="490" height="160" viewBox="0 0 490 160" aria-hidden="true" fill="none">
+        <path d="M20 95h68q15 0 15-15v-7q0-15 15-15h106q16 0 16 16v19h106q20 0 20-20V55q0-14 14-14h90" stroke="#6498ff" stroke-width="1.5" stroke-dasharray="4 5" class="route"/>
+        <image href="extension/folder.svg" width="490" height="160"/>
+        <image class="paper" href="extension/papers.svg" width="490" height="160"/>
+      </svg>
+      <a class="footer-top" href="#top">返回顶部<i data-icon="up"></i></a>
+    </footer>
   </div>
 </main>
 </body>

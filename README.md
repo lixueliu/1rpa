@@ -1,16 +1,16 @@
 # 1RPA ｜ 网页附件归档
 
-2026 年 12 月 12 日 · 本地试用版 0.1.0
+2026 年 12 月 12 日 · 本地试用版 0.1.1
 
 **1RPA 的「1」代表用户交给软件的一件重复工作。** 首先解决一个具体问题。资料员每周从网页上收集一批文件，要把系统生成的数字文件名换成业务名称，分目录交接，还要知道哪一行没拿到。用户选择一次规则，后续打开同类页面就能复用。处理结果是一份可以直接交给同事的 ZIP 和一张核查清单。
 
-[打开演示](https://1rpa.com/) · [扩展压缩包](https://1rpa.com/1RPA.zip) · [采购测试表](https://1rpa.com/sample.html)
+[打开演示](https://1rpa.com/) · [扩展压缩包](https://1rpa.com/releases/1RPA-v0.1.1.zip) · [采购测试表](https://1rpa.com/sample.html)
 
 ## 使用与技术边界
 
 直接打开 `index.html` 即可用采购样例打包。网页不能读取其他已登录标签页，处理实际数据需安装本地扩展。
 
-1. 解压 `1RPA.zip`，在 Chrome 桌面版打开 `chrome://extensions`，启用开发者模式，选择「加载已解压的扩展程序」，选取含 `manifest.json` 的目录。
+1. 解压 `1RPA-v0.1.1.zip`，在 Chrome 桌面版打开 `chrome://extensions`，启用开发者模式，选择「加载已解压的扩展程序」，选取含 `manifest.json` 的目录。
 2. 在有权访问的 HTTP 或 HTTPS 页面点击 1RPA，保持来源标签页打开。先选表格和命名规则，核对勾选项与路径后下载。多个表格分别处理，翻页后重新扫描。失败可单独重试，重试产生新 ZIP，不会修改旧包。
 3. 导出规则得到 JSON，包含可选字段的列名、位置与命名选项，不含行数据或原始 URL。重新导入时检查这些列名和位置，核对预览后再运行。无标准表头时使用列号，无法判断同一位置的业务含义是否改变。
 
@@ -27,7 +27,7 @@ sh package.sh
 python3 -m http.server 18762 --bind 127.0.0.1
 ```
 
-访问 [本地首页](http://127.0.0.1:18762/) 或 [可供扩展扫描的测试表](http://127.0.0.1:18762/sample.html)。修改扩展文件后重新打包。测试需要 Node.js、Playwright、支持 Extensions.triggerAction 的 Chrome for Testing 和 unzip。在另一个终端执行以下命令，可用环境变量 CHROME_PATH 指向本机 Chrome for Testing。
+访问 [本地首页](http://127.0.0.1:18762/) 或 [可供扩展扫描的测试表](http://127.0.0.1:18762/sample.html)。修改扩展文件后，更新 `extension/manifest.json` 的版本号并运行 `sh package.sh`。脚本将版本包保存在 `releases/`，同步首页和本说明的下载链接，并用相同内容更新兼容地址 `1RPA.zip`。测试需要 Node.js、Playwright、支持 Extensions.triggerAction 的 Chrome for Testing 和 unzip。在另一个终端执行以下命令，可用环境变量 CHROME_PATH 指向本机 Chrome for Testing。
 
 ```sh
 npm install --no-save --package-lock=false playwright

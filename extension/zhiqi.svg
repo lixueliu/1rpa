@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="232" height="232" viewBox="0 0 232 232" role="img">
+  <title>知启未来</title>
+  <defs>
+    <mask id="circle-cut">
+      <rect width="232" height="232" fill="white"/>
+      <rect y="101" width="232" height="37" fill="black"/>
+    </mask>
+    <clipPath id="outer-circle">
+      <circle cx="116" cy="116" r="116"/>
+    </clipPath>
+  </defs>
+  <rect width="232" height="232" fill="#0052D9"/>
+  <g transform="translate(34.8 34.8) scale(.7)">
+    <circle
+      cx="116"
+      cy="116"
+      r="104"
+      fill="none"
+      stroke="#fff"
+      stroke-width="24"
+      mask="url(#circle-cut)"
+    />
+    <path
+      d="M0 83H148L116 126H232V156H87L118 113H0V83Z"
+      fill="#fff"
+      clip-path="url(#outer-circle)"
+    />
+  </g>
+</svg>

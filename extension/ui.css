@@ -33,7 +33,7 @@ header {position:sticky;top:0;z-index:4;background:rgba(255,255,255,.96);backdro
 .brand img {width:35px;height:35px}
 nav {height:100%;gap:36px}
 nav a {display:flex;align-items:center;height:100%;position:relative;color:#46556e;font-size:14px;font-weight:500}
-nav a[aria-current],nav a:hover,.link,.sample-table a,footer a:hover {color:var(--blue)}
+nav a[aria-current],nav a:hover,.link,.sample-table a {color:var(--blue)}
 nav a[aria-current]:after {content:"";position:absolute;bottom:-1px;left:12%;right:12%;height:3px;border-radius:2px;background:var(--blue)}
 .nav .primary,#rescan {margin-left:auto}
 #toggle {display:none}
@@ -234,10 +234,6 @@ summary {display:flex;justify-content:space-between;align-items:center;gap:12px;
 summary::-webkit-details-marker {display:none}
 summary:hover,details[open] summary {color:var(--blue)}
 details[open] i {transform:rotate(180deg)}
-footer {justify-content:space-between;padding:30px 0}
-footer a {gap:5px}
-footer .brand {font-size:21px}
-footer img {max-width:28px}
 .source {overflow-wrap:anywhere;color:var(--muted)}
 .sample-table {overflow:hidden}
 .sample-table th,.sample-table td {padding-inline:24px}
@@ -293,7 +289,6 @@ footer img {max-width:28px}
   .detail {grid-template-columns:1fr;gap:26px}
   .intro p {max-width:59vw}
   .intro>img {right:0;max-width:44%}
-  .note {padding-bottom:28px}
 }
 @media(max-width:730px) {
   :root {scroll-padding-top:74px}
@@ -387,4 +382,101 @@ footer img {max-width:28px}
 @media(prefers-reduced-motion:reduce) {
   :root {scroll-behavior:auto}
   * {transition:none!important}
+}
+
+/* Shared by the demo and the extension archive page. */
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  justify-content: space-between;
+  min-height: 150px;
+  margin-block: 32px;
+  padding: 25px 32px;
+  border: 1px solid #cbdcfb;
+  border-radius: 17px;
+  background: linear-gradient(110deg, #f5f9ff, #eaf2ff 43%, #d5e7ff 71%, #edf5ff);
+  color: #143474;
+  line-height: 1.45;
+}
+.site-footer a { transition: color .2s, background .25s, transform .25s; }
+.site-footer a:focus-visible { outline: 2px solid #144ee9; outline-offset: 3px; }
+.site-footer a:hover { color: #144ee9; }
+.footer-about { display: flex; flex-direction: column; align-items: flex-start; }
+.footer-brand { gap: 10px; }
+.footer-brand img { border-radius: 9px; }
+.footer-brand strong { font: 900 26px/1.45 "Avenir Next", Arial, sans-serif; letter-spacing: -1.1px; color: #122848; }
+.footer-brand span { margin: 3px 0 0 2px; color: #4d6696; font-size: 13px; font-weight: 500; }
+.footer-company { gap: 6px; margin-top: 12px; line-height: 24px; min-height: 26px; font-size: 15px; letter-spacing: .015em; }
+.footer-company img { margin-right: 2px; border-radius: 6px; box-shadow: 0 2px 5px #0e55d224; }
+.footer-company b { font-weight: 650; }
+.footer-company span span { margin-left: 3px; color: #4d6696; }
+.footer-company:hover span span { color: inherit; }
+.footer-company svg { width: 14px; height: 14px; color: #144ee9; transition: transform .28s; }
+.footer-company:hover svg { transform: translate(2px, -2px); }
+.footer-top {
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #cbdcfb;
+  border-radius: 12px;
+  background: #ffffffb8;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 3px 8px #0e427507;
+}
+.footer-top:hover { transform: translateY(-2px); background: white; box-shadow: 0 4px 16px #0d3c6412; }
+.footer-scene {
+  position: absolute;
+  z-index: -1;
+  right: 12%;
+  bottom: -2px;
+  width: min(50%, 500px);
+  height: auto;
+  mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent);
+  pointer-events: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .footer-scene { transition: transform .55s; }
+  .site-footer:hover .footer-scene { transform: translateY(-3px); }
+  .site-footer:hover .route { animation: footer-flow 2s linear infinite; }
+  .site-footer:hover .paper { animation: footer-drift 2.6s ease-in-out infinite; }
+}
+@keyframes footer-flow { to { stroke-dashoffset: -36; } }
+@keyframes footer-drift { 50% { transform: translate(6px, -4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .site-footer a, .footer-company svg { transition: none; }
+}
+@media (max-width: 1020px) {
+  .site-footer { padding: 22px 24px; }
+  .footer-scene { right: 12%; width: 44%; }
+}
+@media (max-width: 760px) {
+  .site-footer { padding: 18px; min-height: 148px; }
+  .footer-scene { right: 0; width: min(53%, 282px); bottom: -6px; }
+  .footer-top { position: absolute; top: 13px; right: 13px; padding: 6px 10px; min-height: 34px; font-size: 12px; border-radius: 9px; }
+  .footer-top svg { width: 14px; }
+  .footer-brand { gap: 7px; }
+  .footer-brand img { width: 27px; height: 27px; border-radius: 7px; }
+  .footer-brand strong { font-size: 22px; }
+  .footer-brand span { margin-left: 0; font-size: 12px; }
+  .footer-company { margin-top: 10px; font-size: 14px; }
+  .footer-company img { width: 17px; height: 17px; margin: 0; border-radius: 5px; }
+  .footer-company svg { width: 13px; }
+  .site-footer { margin-block: 20px; }
+}
+@media (max-width: 560px) {
+  .site-footer { padding: 17px 15px; min-height: 132px; align-items: flex-start; border-radius: 14px; }
+  .footer-company { min-height: 32px; margin-top: 7px; }
+  .footer-scene {
+    width: min(68%, 248px);
+    right: max(-16%, -55px);
+    bottom: -4px;
+    mask-image: linear-gradient(90deg, transparent 4%, #000 32%, #000 84%, transparent);
+  }
+}
+@media (max-width: 365px) {
+  .footer-brand span { display: none; }
+  .footer-company { font-size: 13px; }
+  .footer-scene { width: 65%; right: -16%; }
 }
