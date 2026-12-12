@@ -1,0 +1,12 @@
+User-agent: *
+Disallow: /samples/
+Disallow: /extension/archive.html
+Disallow: /extension/manifest.json
+Disallow: /extension/worker.js
+Disallow: /tests/
+Disallow: /package.sh
+Disallow: /README.md
+Disallow: /releases/
+Disallow: /1RPA.zip
+
+Sitemap: https://1rpa.com/sitemap.xml

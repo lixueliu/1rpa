@@ -1,0 +1,11 @@
+# GitHub Pages only. The homepage still loads shared assets from extension/.
+exclude:
+  - extension/archive.html
+  - extension/manifest.json
+  - extension/worker.js
+  - package.sh
+  - tests
+  - README.md
+  - BUSINESS.local.md
+  - output
+  - node_modules

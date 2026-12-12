@@ -44,3 +44,9 @@ node tests/smoke.cjs
 | [深圳政府公开申报通知](https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_12742067.html) | 归档 4 份 PDF 和 2 份 DOCX。两个公开站点的 ZIP 均通过 CRC 检查，并检查了 PDF 首尾标记和 DOCX 内文目录。 |
 
 公开通知验证了按链接标题归档，采购表格仍是合成样例。未验证企业内网、真实客户登录态、付费意愿或实际节省工时。
+
+### 公开页面与扩展
+
+站点地图只列出产品首页。采购测试表保留访问入口并声明 `noindex`。GitHub Pages 的 `_config.yml` 从站点构建中排除扩展内部页面、后台脚本、清单和开发文件，首页仍需加载 `extension/` 中的共享资源。直接运行 Python 静态服务器不会应用这些排除规则。
+
+`package.sh` 会同步更新下载按钮与结构化数据中的版本包地址。发布后可核对首页的下载链接、`1RPA.zip` 和版本包，并确认 `/sample.html` 可访问、`/extension/archive.html` 返回 404。

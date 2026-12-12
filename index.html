@@ -3,8 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>1RPA · 网页附件自动归档</title>
-  <meta name="description" content="根据网页表格字段自动命名、分组并下载文件，生成 ZIP 和归档清单。无需登录，直接体验。">
+  <title>网页表格附件批量下载与自动归档｜1RPA Chrome 扩展</title>
+  <meta name="description" content="用 1RPA 批量下载当前网页表格中的同源附件，按采购编号等字段重命名、按供应商分文件夹，导出 ZIP 和 CSV 归档清单。可先用采购样例体验，再安装免费的桌面版 Chrome 扩展。">
+  <meta name="keywords" content="网页附件批量下载,表格附件重命名,附件分组归档,1RPA">
+  <link rel="canonical" href="https://1rpa.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="1RPA">
+  <meta property="og:url" content="https://1rpa.com/">
+  <meta property="og:title" content="1RPA · 网页表格附件批量下载与归档">
+  <meta property="og:description" content="按表格字段命名、分文件夹，打包为 ZIP，用 CSV 清单核对缺件。先试试采购样例。">
+  <meta property="og:image" content="https://1rpa.com/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="1RPA 网页附件批量下载，按字段命名和分组，导出 ZIP 与 CSV 清单">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="1RPA · 网页表格附件批量下载与归档">
+  <meta name="twitter:description" content="用 Chrome 扩展按表格字段命名和分组，下载 ZIP 与 CSV 归档清单。">
+  <meta name="twitter:image" content="https://1rpa.com/share.jpg">
+  <meta name="twitter:image:alt" content="1RPA 网页附件批量下载，按字段命名和分组，导出 ZIP 与 CSV 清单">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://1rpa.com/#website",
+        "url": "https://1rpa.com/",
+        "name": "1RPA",
+        "inLanguage": "zh-CN",
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.zqwl.com.cn/#organization",
+          "name": "知启未来科技",
+          "url": "https://www.zqwl.com.cn/"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "1RPA",
+        "url": "https://1rpa.com/",
+        "image": "https://1rpa.com/share.jpg",
+        "description": "在桌面版 Chrome 中批量下载当前网页的同源附件，按表格字段命名和分组，生成 ZIP 和 CSV 归档清单。",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "Chrome 扩展",
+        "softwareRequirements": "Google Chrome 102+",
+        "inLanguage": "zh-CN",
+        "publisher": {"@id": "https://www.zqwl.com.cn/#organization"},
+        "downloadUrl": "https://1rpa.com/releases/1RPA-v0.1.1.zip",
+        "isAccessibleForFree": true,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="extension/mark.svg">
   <link rel="stylesheet" href="extension/ui.css">
   <script defer src="extension/icons.js"></script>
@@ -32,19 +84,21 @@
   <div class="wrap">
     <div class="intro">
       <div>
-        <h1>网页附件，<em>自动归档</em></h1>
-        <p>按表格字段命名、分文件夹，<span>打包下载附件和核对清单。</span></p>
+        <h1>网页附件<em>批量下载</em></h1>
+        <p>按网页表格字段命名、分组，<span>导出 ZIP 和 CSV 归档清单。</span></p>
       </div>
       <img src="extension/intro.svg" alt="">
     </div>
-    <section id="work" aria-label="采购附件归档体验"></section>
+    <section id="work" aria-label="采购附件归档体验">
+      <noscript>启用 JavaScript 即可体验采购附件归档。也可以直接查看<a class="link" href="#install">扩展安装指南</a>。</noscript>
+    </section>
     <div class="footnote"><span><i data-icon="shield"></i>文件仅在本机处理，无需上传</span>
       <a class="link" href="#install">在自己的网页上使用<i data-icon="right"></i></a>
     </div>
   </div>
   <div class="guide">
     <section class="wrap detail" id="install">
-      <div><h2>安装到 Chrome</h2><p>适用于桌面版 Chrome，当前提供本地试用版。</p>
+      <div><h2>安装 1RPA Chrome 扩展</h2><p>上方工作台只演示采购样例。要批量下载自己有权访问的网页附件，请在桌面版 Chrome 102 或更高版本安装扩展。</p>
         <a class="secondary" href="releases/1RPA-v0.1.1.zip" download><i data-icon="download"></i>下载 1RPA v0.1.1</a>
       </div>
       <ol>
@@ -52,7 +106,7 @@
         <li><h3>在浏览器中加载</h3><p>复制下方地址到 Chrome 地址栏，开启「开发者模式」，点击「加载已解压的扩展程序」，选择刚才的文件夹。</p>
         <button class="copy" id="copy"><code>chrome://extensions</code><i data-icon="copy"></i><span>复制</span></button></li>
         <li><h3>打开有附件的页面</h3><p>在扩展菜单中点击 1RPA。保留原网页，在新标签页设置命名规则，确认目录后打包下载。</p>
-          <div class="links"><a class="link" href="sample.html" target="_blank" rel="noopener" id="sample-link">采购测试表<i data-icon="external"></i></a>
+          <div class="links"><a class="link" href="sample.html" target="_blank" rel="noopener" id="sample-link">采购附件测试表<i data-icon="external"></i></a>
           <a class="link" target="_blank" rel="noopener noreferrer" href="https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_12742067.html">公开通知示例<i data-icon="external"></i></a></div>
         </li>
       </ol>
@@ -67,7 +121,8 @@
     <section class="wrap detail" id="limits">
       <h2>常见问题</h2>
       <div class="faq">
-        <details><summary>怎么处理我自己的附件？<i data-icon="down"></i></summary><p>上方工作台用采购样例演示归档。要读取自己的网页，请先安装扩展，在有访问权限的网页中点击 1RPA，每次处理当前页。翻页后重新扫描即可。</p></details>
+        <details><summary>如何按采购编号命名、按供应商分文件夹？<i data-icon="down"></i></summary><p>在<a class="link" href="#work">采购样例</a>中，文件名由采购编号和链接文字组成，文件夹按供应商分组。例如，8001.pdf 会归档为「远山文具/PO-2601_采购报价单.pdf」。下载后打开 ZIP，用归档清单核对没有附件链接的行。</p></details>
+        <details><summary>能跨页批量下载附件吗？<i data-icon="down"></i></summary><p>每次只处理当前页。先按<a class="link" href="#install">安装指南</a>加载扩展，打开目标网页并点击 1RPA。翻页后重新扫描，遇到多个表格时逐表处理。</p></details>
         <details><summary>支持哪些文件和链接？<i data-icon="down"></i></summary><p>支持与当前网页同源的 PDF、Office、CSV、TXT、ZIP、JPG、PNG 和 WebP 直链。跨站、跳转、脚本按钮和复杂表格需人工核查。没有识别到链接时，请回到网页确认是否缺件。</p></details>
         <details><summary>每次可以下载多少文件？<i data-icon="down"></i></summary><p>一批最多 100 件，单件不超过 15 MB，合计不超过 80 MB。下载失败的文件可单独重试，重试会生成新的压缩包。</p></details>
         <details><summary>附件和清单存在哪里？<i data-icon="down"></i></summary><p>浏览器从原站下载选中的文件，在本机打包。1RPA 不接收附件或表格内容。清单会包含所选记录与异常行的表格字段，分享前请检查。</p></details>
