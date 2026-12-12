@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+ <defs>
+  <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#579aff"/><stop offset=".65" stop-color="#245bfe"/><stop offset="1" stop-color="#2037d7"/></linearGradient>
+ </defs>
+ <path fill="#163ecb" d="M4 10Q4 6 8 6h24q4 0 4 4v22q0 6-6 6H10q-6 0-6-6Z"/>
+ <path fill="url(#fold)" d="M1 8q0-6 6-6h10q2 0 4 2l2 2h10q6 0 6 6v17q0 6-6 6H7q-6 0-6-6Z"/>
+ <path fill="#fff" d="M12 16.2 20.6 10H26l-4.3 19h-6.2l2.8-12.1-4.5 3.2Z"/>
+</svg>

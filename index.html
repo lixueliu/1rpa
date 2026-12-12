@@ -1,610 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>1RPA.com - 智能流程自动化，释放企业生产力</title>
-    <!-- 引入Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 引入Font Awesome图标库 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- 引入EmailJS SDK -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <!-- 自定义Tailwind配置 -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#165DFF', // 主色调（科技蓝）
-                        secondary: '#0E2B8A', // 辅助色
-                        neutral: '#F5F7FA', // 中性色
-                        dark: '#1D2129', // 深色文本
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
-    <style type="text/tailwindcss">
-        @layer utilities {
-            .content-auto {
-                content-visibility: auto;
-            }
-            .text-shadow {
-                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            }
-            .card-hover {
-                transition: all 0.3s ease;
-            }
-            .card-hover:hover {
-                transform: translateY(-8px);
-                box-shadow: 0 12px 24px rgba(22, 93, 255, 0.15);
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1RPA · 网页附件自动归档</title>
+  <meta name="description" content="根据网页表格字段自动命名、分组并下载文件，生成 ZIP 和归档清单。无需登录，直接体验。">
+  <link rel="icon" href="extension/mark.svg">
+  <link rel="stylesheet" href="extension/ui.css">
+  <script defer src="extension/icons.js"></script>
+  <script defer src="extension/fflate.min.js"></script>
+  <script defer src="extension/scan.js"></script>
+  <script defer src="offline.js"></script>
+  <script defer src="extension/archive.js"></script>
+  <script defer src="site.js"></script>
 </head>
-<body class="font-sans text-dark bg-white">
-    <!-- 导航栏（固定顶部，滚动时背景变化） -->
-    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-sm shadow-sm">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <!-- Logo -->
-                <a href="#" class="flex items-center space-x-2">
-                    <span class="text-primary text-2xl font-bold">1RPA.com</span>
-                    <span class="hidden sm:inline text-sm text-gray-500">智能流程自动化</span>
-                </a>
-                
-                <!-- 桌面端导航 -->
-                <nav class="hidden md:flex space-x-8">
-                    <a href="#features" class="text-gray-600 hover:text-primary transition-colors">核心功能</a>
-                    <a href="#advantages" class="text-gray-600 hover:text-primary transition-colors">产品优势</a>
-                    <a href="#scenarios" class="text-gray-600 hover:text-primary transition-colors">应用场景</a>
-                    <a href="#faq" class="text-gray-600 hover:text-primary transition-colors">常见问题</a>
-                </nav>
-                
-                <!-- 预约咨询按钮 -->
-                <a href="#notify" class="hidden sm:inline-block bg-primary text-white px-6 py-2 rounded-lg hover:bg-secondary transition-colors">
-                    预约定制
-                </a>
-                
-                <!-- 移动端菜单按钮 -->
-                <button id="menuBtn" class="md:hidden text-gray-600 hover:text-primary">
-                    <i class="fa-solid fa-bars text-xl"></i>
-                </button>
-            </div>
-        </div>
-        
-        <!-- 移动端导航菜单（默认隐藏） -->
-        <div id="mobileMenu" class="md:hidden hidden bg-white shadow-lg">
-            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
-                <a href="#features" class="text-gray-600 hover:text-primary py-2">核心功能</a>
-                <a href="#advantages" class="text-gray-600 hover:text-primary py-2">产品优势</a>
-                <a href="#scenarios" class="text-gray-600 hover:text-primary py-2">应用场景</a>
-                <a href="#faq" class="text-gray-600 hover:text-primary py-2">常见问题</a>
-                <a href="#notify" class="bg-primary text-white px-6 py-2 rounded-lg text-center hover:bg-secondary">
-                    预约定制
-                </a>
-            </div>
-        </div>
-    </header>
-
-    <!-- 英雄区（核心宣传） -->
-    <section class="pt-32 pb-20 bg-gradient-to-b from-neutral to-white">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col lg:flex-row items-center gap-12">
-                <div class="lg:w-1/2 space-y-6">
-                    <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">
-                        智能RPA解决方案
-                    </span>
-                    <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight text-shadow">
-                        让流程自动化<br>
-                        <span class="text-primary">释放企业生产力</span>
-                    </h1>
-                    <p class="text-lg text-gray-600 leading-relaxed">
-                        1RPA专注于为企业提供简单、高效、低成本的流程自动化解决方案，
-                        覆盖财务、人事、客服、运营等多场景，无需代码即可快速部署。
-                    </p>
-                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                        <a href="#notify" class="bg-primary text-white px-8 py-3 rounded-lg text-center hover:bg-secondary transition-colors font-medium">
-                            预约定制
-                        </a>
-                        <a href="#features" class="border border-gray-300 text-dark px-8 py-3 rounded-lg text-center hover:border-primary hover:text-primary transition-colors font-medium">
-                            了解核心功能
-                        </a>
-                    </div>
-                    <div class="flex items-center space-x-4 pt-2">
-                        <div class="flex -space-x-2">
-                            <img src="https://picsum.photos/40/40?random=1" alt="用户头像" class="w-10 h-10 rounded-full border-2 border-white">
-                            <img src="https://picsum.photos/40/40?random=2" alt="用户头像" class="w-10 h-10 rounded-full border-2 border-white">
-                            <img src="https://picsum.photos/40/40?random=3" alt="用户头像" class="w-10 h-10 rounded-full border-2 border-white">
-                        </div>
-                        <p class="text-sm text-gray-500">已有<span class="text-primary font-medium">200+</span>企业预约</p>
-                    </div>
-                </div>
-                <div class="lg:w-1/2">
-                    <img src="https://picsum.photos/800/600?random=10" alt="1RPA产品演示" class="rounded-xl shadow-2xl w-full h-auto object-cover">
-                </div>
-            </div>
-        </div>
+<body class="homepage">
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand"><img src="extension/mark.svg" alt="">1RPA</a>
+    <nav id="menu" aria-label="主导航">
+      <a href="#work">在线体验</a>
+      <a href="#install">安装指南</a>
+      <a href="#plans">服务与价格</a>
+      <a href="#limits">常见问题</a>
+    </nav>
+    <a class="primary" href="1RPA.zip" download><i data-icon="chrome"></i>下载 Chrome 扩展</a>
+    <button id="toggle" aria-label="导航菜单" aria-controls="menu" aria-expanded="false" data-icon="menu"></button>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <h1>网页附件，<em>自动归档</em></h1>
+        <p>按表格字段命名、分文件夹，<span>打包下载附件和核对清单。</span></p>
+      </div>
+      <img src="extension/intro.svg" alt="">
+    </div>
+    <section id="work" aria-label="采购附件归档体验"></section>
+    <div class="footnote"><span><i data-icon="shield"></i>文件仅在本机处理，无需上传</span>
+      <a class="link" href="#install">在自己的网页上使用<i data-icon="right"></i></a>
+    </div>
+  </div>
+  <div class="guide">
+    <section class="wrap detail" id="install">
+      <div><h2>安装到 Chrome</h2><p>适用于桌面版 Chrome，当前提供本地试用版。</p>
+        <a class="secondary" href="1RPA.zip" download><i data-icon="download"></i>下载 1RPA.zip</a>
+      </div>
+      <ol>
+        <li><h3>解压扩展包</h3><p>将下载的 ZIP 解压到固定目录，保留含有 manifest.json 的文件夹。</p></li>
+        <li><h3>在浏览器中加载</h3><p>复制下方地址到 Chrome 地址栏，开启「开发者模式」，点击「加载已解压的扩展程序」，选择刚才的文件夹。</p>
+        <button class="copy" id="copy"><code>chrome://extensions</code><i data-icon="copy"></i><span>复制</span></button></li>
+        <li><h3>打开有附件的页面</h3><p>在扩展菜单中点击 1RPA。保留原网页，在新标签页设置命名规则，确认目录后打包下载。</p>
+          <div class="links"><a class="link" href="sample.html" target="_blank" rel="noopener" id="sample-link">采购测试表<i data-icon="external"></i></a>
+          <a class="link" target="_blank" rel="noopener noreferrer" href="https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_12742067.html">公开通知示例<i data-icon="external"></i></a></div>
+        </li>
+      </ol>
     </section>
-
-    <!-- 产品优势 -->
-    <section id="advantages" class="py-20 bg-white">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">为什么选择1RPA？</h2>
-                <p class="text-gray-600 text-lg">我们的核心优势，让自动化更简单、更高效</p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- 优势卡片1 -->
-                <div class="bg-neutral rounded-xl p-8 card-hover">
-                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                        <i class="fa-solid fa-code text-primary text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">零代码搭建</h3>
-                    <p class="text-gray-600">无需编程基础，通过拖拽式可视化界面，快速配置自动化流程，降低使用门槛。</p>
-                </div>
-                
-                <!-- 优势卡片2 -->
-                <div class="bg-neutral rounded-xl p-8 card-hover">
-                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                        <i class="fa-solid fa-rocket text-primary text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">极速部署</h3>
-                    <p class="text-gray-600">轻量化架构设计，支持本地/云端部署，5分钟完成环境配置，快速落地自动化场景。</p>
-                </div>
-                
-                <!-- 优势卡片3 -->
-                <div class="bg-neutral rounded-xl p-8 card-hover">
-                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                        <i class="fa-solid fa-shield-halved text-primary text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">安全可靠</h3>
-                    <p class="text-gray-600">全程加密传输，细粒度权限控制，操作日志全留存，符合企业级安全合规要求。</p>
-                </div>
-                
-                <!-- 优势卡片4 -->
-                <div class="bg-neutral rounded-xl p-8 card-hover">
-                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                        <i class="fa-solid fa-layer-group text-primary text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">多系统兼容</h3>
-                    <p class="text-gray-600">兼容Windows/Mac/Linux系统，支持对接ERP、CRM、OA等主流企业软件，打破数据孤岛。</p>
-                </div>
-                
-                <!-- 优势卡片5 -->
-                <div class="bg-neutral rounded-xl p-8 card-hover">
-                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                        <i class="fa-solid fa-chart-line text-primary text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">数据可视化</h3>
-                    <p class="text-gray-600">实时监控流程运行状态，自动生成多维度分析报表，量化自动化降本增效成果。</p>
-                </div>
-                
-                <!-- 优势卡片6 -->
-                <div class="bg-neutral rounded-xl p-8 card-hover">
-                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                        <i class="fa-solid fa-headset text-primary text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">7×24技术支持</h3>
-                    <p class="text-gray-600">专业技术团队全程护航，提供一对一方案咨询、流程优化指导，保障业务稳定运行。</p>
-                </div>
-            </div>
-        </div>
+    <section class="wrap detail" id="plans">
+      <div><h2>服务与价格</h2><p>个人和团队均可免费使用扩展。</p></div>
+      <div class="offers">
+        <div><h3>自助归档 <strong>免费</strong></h3><p>按列分组、批量命名、核查缺件。支持导入和导出规则，同一套规则可在列名与顺序相同的表格上复用。</p></div>
+        <div><h3>团队适配试点 <strong>预计 ¥699 / 站点</strong></h3><p>为一张固定格式的表配置归档规则，提供样表验收和 14 天内的适配修正。先确认网站兼容性，再决定是否试点。</p></div>
+      </div>
     </section>
-
-    <!-- 核心功能 -->
-    <section id="features" class="py-20 bg-neutral">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">核心功能</h2>
-                <p class="text-gray-600 text-lg">覆盖企业全流程自动化需求，打造一站式RPA解决方案</p>
-            </div>
-            
-            <div class="flex flex-col lg:flex-row items-center gap-12">
-                <div class="lg:w-1/2">
-                    <img src="https://picsum.photos/800/600?random=20" alt="1RPA核心功能演示" class="rounded-xl shadow-xl w-full h-auto">
-                </div>
-                
-                <div class="lg:w-1/2 space-y-8">
-                    <!-- 功能项1 -->
-                    <div class="flex gap-6">
-                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-mouse-pointer text-primary text-xl"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold mb-2">键鼠自动化</h3>
-                            <p class="text-gray-600">模拟人工键鼠操作，自动完成数据录入、表单填写、文件下载等重复性工作，准确率100%。</p>
-                        </div>
-                    </div>
-                    
-                    <!-- 功能项2 -->
-                    <div class="flex gap-6">
-                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-file-excel text-primary text-xl"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold mb-2">数据处理自动化</h3>
-                            <p class="text-gray-600">自动抓取、清洗、转换、汇总多来源数据，支持Excel/CSV/数据库等格式，提升数据处理效率。</p>
-                        </div>
-                    </div>
-                    
-                    <!-- 功能项3 -->
-                    <div class="flex gap-6">
-                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-envelope text-primary text-xl"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold mb-2">消息通知自动化</h3>
-                            <p class="text-gray-600">自动发送邮件、短信、企业微信/钉钉消息，支持自定义模板，及时触达相关人员。</p>
-                        </div>
-                    </div>
-                    
-                    <!-- 功能项4 -->
-                    <div class="flex gap-6">
-                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-clock text-primary text-xl"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold mb-2">定时任务执行</h3>
-                            <p class="text-gray-600">支持按固定时间、间隔或触发条件自动执行流程，无需人工值守，7×24小时不间断运行。</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="wrap detail" id="limits">
+      <h2>常见问题</h2>
+      <div class="faq">
+        <details><summary>怎么处理我自己的附件？<i data-icon="down"></i></summary><p>上方工作台用采购样例演示归档。要读取自己的网页，请先安装扩展，在有访问权限的网页中点击 1RPA，每次处理当前页。翻页后重新扫描即可。</p></details>
+        <details><summary>支持哪些文件和链接？<i data-icon="down"></i></summary><p>支持与当前网页同源的 PDF、Office、CSV、TXT、ZIP、JPG、PNG 和 WebP 直链。跨站、跳转、脚本按钮和复杂表格需人工核查。没有识别到链接时，请回到网页确认是否缺件。</p></details>
+        <details><summary>每次可以下载多少文件？<i data-icon="down"></i></summary><p>一批最多 100 件，单件不超过 15 MB，合计不超过 80 MB。下载失败的文件可单独重试，重试会生成新的压缩包。</p></details>
+        <details><summary>附件和清单存在哪里？<i data-icon="down"></i></summary><p>浏览器从原站下载选中的文件，在本机打包。1RPA 不接收附件或表格内容。清单会包含所选记录与异常行的表格字段，分享前请检查。</p></details>
+      </div>
     </section>
-
-    <!-- 应用场景 -->
-    <section id="scenarios" class="py-20 bg-white">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">应用场景</h2>
-                <p class="text-gray-600 text-lg">适用于各行业、各部门的自动化需求</p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- 场景卡片1 -->
-                <div class="border border-gray-200 rounded-xl overflow-hidden card-hover">
-                    <img src="https://picsum.photos/600/300?random=30" alt="财务自动化" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-3">财务自动化</h3>
-                        <p class="text-gray-600 mb-4">自动完成发票核验、报销审核、银行对账、工资核算、税务申报等流程，减少人工错误，提升财务效率。</p>
-                        <a href="#notify" class="text-primary font-medium hover:underline">预约财务场景方案 <i class="fa-solid fa-arrow-right text-xs"></i></a>
-                    </div>
-                </div>
-                
-                <!-- 场景卡片2 -->
-                <div class="border border-gray-200 rounded-xl overflow-hidden card-hover">
-                    <img src="https://picsum.photos/600/300?random=31" alt="人事自动化" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-3">人事自动化</h3>
-                        <p class="text-gray-600 mb-4">自动完成简历筛选、入职办理、考勤统计、社保公积金申报、员工档案管理等工作，解放HR双手。</p>
-                        <a href="#notify" class="text-primary font-medium hover:underline">预约人事场景方案 <i class="fa-solid fa-arrow-right text-xs"></i></a>
-                    </div>
-                </div>
-                
-                <!-- 场景卡片3 -->
-                <div class="border border-gray-200 rounded-xl overflow-hidden card-hover">
-                    <img src="https://picsum.photos/600/300?random=32" alt="客服自动化" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-3">客服自动化</h3>
-                        <p class="text-gray-600 mb-4">自动回复常见问题、工单分配、客户信息录入、售后跟进提醒，提升客户响应速度和满意度。</p>
-                        <a href="#notify" class="text-primary font-medium hover:underline">预约客服场景方案 <i class="fa-solid fa-arrow-right text-xs"></i></a>
-                    </div>
-                </div>
-                
-                <!-- 场景卡片4 -->
-                <div class="border border-gray-200 rounded-xl overflow-hidden card-hover">
-                    <img src="https://picsum.photos/600/300?random=33" alt="运营自动化" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-3">运营自动化</h3>
-                        <p class="text-gray-600 mb-4">自动完成数据统计、报表生成、内容发布、订单处理、库存预警，提升运营效率和决策准确性。</p>
-                        <a href="#notify" class="text-primary font-medium hover:underline">预约运营场景方案 <i class="fa-solid fa-arrow-right text-xs"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 常见问题 -->
-    <section id="faq" class="py-20 bg-neutral">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">常见问题</h2>
-                <p class="text-gray-600 text-lg">解答你关于1RPA的核心疑问</p>
-            </div>
-            
-            <div class="max-w-3xl mx-auto space-y-6">
-                <!-- 问题1 -->
-                <div class="bg-white rounded-xl p-6 shadow-sm">
-                    <button class="faq-toggle w-full flex justify-between items-center text-left font-bold text-lg">
-                        <span>1RPA适合哪些规模的企业使用？</span>
-                        <i class="fa-solid fa-chevron-down text-primary transition-transform duration-300"></i>
-                    </button>
-                    <div class="faq-content hidden mt-4 text-gray-600">
-                        1RPA适用于所有规模的企业，从初创公司到大型集团都能适配。我们提供不同版本的解决方案：小微企业版轻量化、低成本，满足基础自动化需求；中大型企业版支持集群部署、多租户管理，满足复杂的企业级自动化场景。
-                    </div>
-                </div>
-                
-                <!-- 问题2 -->
-                <div class="bg-white rounded-xl p-6 shadow-sm">
-                    <button class="faq-toggle w-full flex justify-between items-center text-left font-bold text-lg">
-                        <span>使用1RPA需要专业的技术人员吗？</span>
-                        <i class="fa-solid fa-chevron-down text-primary transition-transform duration-300"></i>
-                    </button>
-                    <div class="faq-content hidden mt-4 text-gray-600">
-                        不需要。1RPA采用零代码可视化设计，普通业务人员经过1-2小时的培训即可独立搭建自动化流程。同时我们提供详细的使用文档、视频教程和一对一指导，确保非技术人员也能轻松上手。
-                    </div>
-                </div>
-                
-                <!-- 问题3 -->
-                <div class="bg-white rounded-xl p-6 shadow-sm">
-                    <button class="faq-toggle w-full flex justify-between items-center text-left font-bold text-lg">
-                        <span>1RPA的数据安全如何保障？</span>
-                        <i class="fa-solid fa-chevron-down text-primary transition-transform duration-300"></i>
-                    </button>
-                    <div class="faq-content hidden mt-4 text-gray-600">
-                        1RPA从多个层面保障数据安全：1) 传输加密：所有数据采用HTTPS/TLS加密传输；2) 存储加密：敏感数据加密存储，仅授权人员可访问；3) 权限控制：细粒度的角色权限管理，不同人员仅能操作对应权限范围内的流程和数据；4) 操作审计：所有操作行为全程日志记录，可追溯、可审计；5) 本地部署：支持私有化部署，数据不落地第三方服务器。
-                    </div>
-                </div>
-                
-                <!-- 问题4 -->
-                <div class="bg-white rounded-xl p-6 shadow-sm">
-                    <button class="faq-toggle w-full flex justify-between items-center text-left font-bold text-lg">
-                        <span>1RPA上线后，多久能看到效果？</span>
-                        <i class="fa-solid fa-chevron-down text-primary transition-transform duration-300"></i>
-                    </button>
-                    <div class="faq-content hidden mt-4 text-gray-600">
-                        通常情况下，简单的自动化场景（如数据录入、报表生成）可在1天内完成配置并上线使用；复杂场景（如跨系统数据流转）可在1周内落地。根据客户案例，平均可减少70%以上的重复性工作，3-6个月即可收回投入成本。
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 上线预约通知（对接企业微信机器人） -->
-    <section id="notify" class="py-20 bg-primary/5">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl p-8 md:p-12">
-                <div class="text-center mb-8">
-                    <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">预约 1RPA 定制</h2>
-                    <p class="text-gray-600 text-lg">预约即可享受：<br>一对一方案咨询 + 专属优惠</p>
-                </div>
-                
-                <!-- 保留原有样式的表单 -->
-                <form id="wecomForm" class="space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label for="name" class="block text-gray-700 font-medium mb-2">企业名称 *</label>
-                            <input type="text" id="name" name="company" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入企业名称" required>
-                        </div>
-                        <div>
-                            <label for="contact" class="block text-gray-700 font-medium mb-2">联系人 *</label>
-                            <input type="text" id="contact" name="username" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入您的姓名" required>
-                        </div>
-                    </div>
-                    
-                    <div>
-                        <label for="phone" class="block text-gray-700 font-medium mb-2">联系电话 *</label>
-                        <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入您的手机号码" required>
-                    </div>
-                    
-                    <div>
-                        <label for="email" class="block text-gray-700 font-medium mb-2">邮箱 *</label>
-                        <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入您的邮箱地址" required>
-                    </div>
-                    
-                    <div>
-                        <label for="need" class="block text-gray-700 font-medium mb-2">您的自动化需求（可选）</label>
-                        <textarea id="need" name="requirement" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请简要描述您想要自动化的业务场景或需求"></textarea>
-                    </div>
-                    
-                    <button type="submit" class="w-full bg-primary text-white py-4 rounded-lg hover:bg-secondary transition-colors font-medium text-lg">
-                        提交预约
-                    </button>
-                    
-                    <p class="text-center text-sm text-gray-500">
-                        提交即表示您同意我们的<a href="#" class="text-primary hover:underline">隐私政策</a>和<a href="#" class="text-primary hover:underline">服务条款</a>
-                    </p>
-                </form>
-                
-                <!-- 提交成功提示（默认隐藏） -->
-                <div id="successMsg" class="hidden text-center py-8">
-                    <i class="fa-solid fa-check-circle text-4xl text-green-500 mb-4"></i>
-                    <h3 class="text-xl font-bold text-green-600 mb-2">预约提交成功！</h3>
-                    <p class="text-gray-600">我们将第一时间联系您，感谢您的关注！</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 页脚 -->
-    <footer class="bg-dark text-white py-12">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                <div class="md:col-span-1">
-                    <div class="flex items-center space-x-2 mb-4">
-                        <span class="text-white text-2xl font-bold">1RPA.com</span>
-                    </div>
-                    <p class="text-gray-400 mb-6">智能流程自动化，释放企业生产力</p>
-                    <div class="flex space-x-4">
-                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
-                            <i class="fa-brands fa-weixin text-xl"></i> <!-- 替换 fa-weixin 为 fa-brands fa-wechat -->
-                        </a>
-                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
-                            <i class="fa-brands fa-weibo text-xl"></i> <!-- 补充 fa-brands 前缀 -->
-                        </a>
-                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
-                            <i class="fa-brands fa-github text-xl"></i> <!-- 补充 fa-brands 前缀 -->
-                        </a>
-                    </div>
-                </div>
-                
-                <div>
-                    <h4 class="text-lg font-bold mb-4">产品</h4>
-                    <ul class="space-y-2">
-                        <li><a href="#features" class="text-gray-400 hover:text-white transition-colors">核心功能</a></li>
-                        <li><a href="#advantages" class="text-gray-400 hover:text-white transition-colors">产品优势</a></li>
-                        <li><a href="#scenarios" class="text-gray-400 hover:text-white transition-colors">应用场景</a></li>
-                        <li><a href="#notify" class="text-gray-400 hover:text-white transition-colors">预约定制</a></li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h4 class="text-lg font-bold mb-4">支持</h4>
-                    <ul class="space-y-2">
-                        <li><a href="#faq" class="text-gray-400 hover:text-white transition-colors">常见问题</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">使用文档</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">视频教程</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">联系我们</a></li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h4 class="text-lg font-bold mb-4">联系我们</h4>
-                    <ul class="space-y-2">
-                        <li class="flex items-center gap-2 text-gray-400">
-                            <i class="fa-solid fa-phone shrink-0"></i>
-                            <span>13544188272</span>
-                        </li>
-                        <li class="flex items-center gap-2 text-gray-400">
-                            <i class="fa-solid fa-envelope shrink-0"></i>
-                            <span>contact@zqwl.com.cn</span>
-                        </li>
-                        <li class="flex items-center gap-2 text-gray-400">
-                            <i class="fa-solid fa-map-marker-alt shrink-0"></i>
-                            <span>深圳市南山区软件产业基地</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500 text-sm">
-                <p>© 2026 1RPA.com 保留所有权利 | 粤ICP备2024238152号</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- JavaScript（整合所有交互+企业微信机器人提交逻辑） -->
-    <script>
-        // 导航栏滚动效果
-        window.addEventListener('scroll', function() {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('shadow-md');
-                navbar.classList.remove('shadow-sm');
-            } else {
-                navbar.classList.remove('shadow-md');
-                navbar.classList.add('shadow-sm');
-            }
-        });
-
-        // 移动端菜单切换
-        const menuBtn = document.getElementById('menuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        menuBtn.addEventListener('click', function() {
-            mobileMenu.classList.toggle('hidden');
-            // 切换图标
-            const icon = menuBtn.querySelector('i');
-            if (icon.classList.contains('fa-bars')) {
-                icon.classList.replace('fa-bars', 'fa-times');
-            } else {
-                icon.classList.replace('fa-times', 'fa-bars');
-            }
-        });
-
-        // 常见问题折叠/展开
-        const faqToggles = document.querySelectorAll('.faq-toggle');
-        faqToggles.forEach(toggle => {
-            toggle.addEventListener('click', function() {
-                const content = this.nextElementSibling;
-                const icon = this.querySelector('i');
-                
-                // 切换内容显示/隐藏
-                content.classList.toggle('hidden');
-                // 切换图标旋转
-                icon.classList.toggle('rotate-180');
-                
-                // 关闭其他展开的问题
-                faqToggles.forEach(otherToggle => {
-                    if (otherToggle !== toggle) {
-                        const otherContent = otherToggle.nextElementSibling;
-                        const otherIcon = otherToggle.querySelector('i');
-                        otherContent.classList.add('hidden');
-                        otherIcon.classList.remove('rotate-180');
-                    }
-                });
-            });
-        });
-
-        // 平滑滚动
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                    
-                    // 关闭移动端菜单（如果打开）
-                    if (!mobileMenu.classList.contains('hidden')) {
-                        mobileMenu.classList.add('hidden');
-                        const icon = menuBtn.querySelector('i');
-                        icon.classList.replace('fa-times', 'fa-bars');
-                    }
-                }
-            });
-        });
-
-        // ====================== EmailJS 表单提交逻辑 ======================
-        const wecomForm = document.getElementById('wecomForm');
-        const successMsg = document.getElementById('successMsg');
-        // ************************ 请替换为你的 EmailJS 配置信息 ************************
-        const EMAILJS_PUBLIC_KEY = 'Jm_1wu3LqOlvf0Qlj';
-        const EMAILJS_SERVICE_ID = 'service_feishu_li';
-        const EMAILJS_TEMPLATE_ID = 'template_p1f9wke';
-        // *************************************************************************************
-
-        // 初始化 EmailJS
-        emailjs.init(EMAILJS_PUBLIC_KEY);
-
-        if (wecomForm) {
-            wecomForm.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                
-                const submitBtn = wecomForm.querySelector('button[type="submit"]');
-                submitBtn.disabled = true;
-                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> 提交中...';
-                
-                try {
-                    const formData = new FormData(wecomForm);
-                    const templateParams = {
-                        company: formData.get('company'),
-                        username: formData.get('username'),
-                        phone: formData.get('phone'),
-                        email: formData.get('email'),
-                        requirement: formData.get('requirement') || '无'
-                    };
-                    
-                    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
-                    
-                    wecomForm.classList.add('hidden');
-                    successMsg.classList.remove('hidden');
-                } catch (error) {
-                    alert('预约提交失败：' + error.message + '，请稍后重试');
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = '提交预约';
-                }
-            });
-        }
-    </script>
+    <footer class="wrap"><a class="brand" href="#top"><img src="extension/mark.svg" alt="">1RPA</a><a href="#top">返回顶部<i data-icon="up"></i></a></footer>
+  </div>
+</main>
 </body>
 </html>
